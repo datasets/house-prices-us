@@ -355,5 +355,11 @@
       }
     }
   ],
-  "collection": "property-prices"
+  "collection": "property-prices",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }
