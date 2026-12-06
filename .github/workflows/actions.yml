@@ -54,6 +54,8 @@ jobs:
         pip install frictionless
         frictionless validate datapackage.json
 
+    - uses: datasets/datapressr/.github/actions/data-gate@main
+
     - name: Push and Commit
       env:
         CI_COMMIT_NAME: "Automated commit"
