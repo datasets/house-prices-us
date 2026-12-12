@@ -1,7 +1,7 @@
 {
   "name": "house-prices-us",
   "title": "US House Price Index (Case-Shiller)",
-  "description": "S&P CoreLogic Case-Shiller home price index for the United States: national index and indices for 20 metropolitan areas, monthly, seasonally adjusted and not seasonally adjusted, from 1975 onwards.",
+  "description": "US house prices have risen almost 60% since the start of 2020 and are more than three times their 2000 level, before inflation. The S&P CoreLogic Case-Shiller home price index for the US and 20 big cities, monthly since 1975.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -342,15 +342,89 @@
   "views": [
     {
       "name": "graph",
-      "resourceName": "national",
-      "title": "United States National Housing Price Indices",
-      "specType": "simple",
+      "title": "US house prices have risen almost 60% since the start of 2020",
+      "description": "S&P CoreLogic Case-Shiller US national home price index, seasonally adjusted, January 2000 = 100. Not adjusted for inflation.",
+      "resources": [
+        "national"
+      ],
+      "specType": "plot",
       "spec": {
-        "type": "line",
-        "group": "Date",
-        "series": [
-          "National-US",
-          "National-US-SA"
+        "dateFields": [
+          "Date"
+        ],
+        "height": 400,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "label": "Index (January 2000 = 100)",
+          "grid": true,
+          "domain": [
+            0,
+            360
+          ]
+        },
+        "marks": [
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "x": "2020-01-01"
+              }
+            ],
+            "x": "x",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "areaY",
+            "x": "Date",
+            "y": "National-US-SA",
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "Date",
+            "y": "National-US-SA",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "2020-01-01",
+                "y": 40,
+                "label": "Jan 2020: 212"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -6
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "2006-07-01",
+                "y": 184.608,
+                "label": "2006 peak"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "middle",
+            "dy": -10
+          }
         ]
       }
     }
