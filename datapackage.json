@@ -1,7 +1,7 @@
 {
   "name": "house-prices-us",
-  "title": "US House Price Index (Case-Shiller)",
-  "description": "US house prices have risen almost 60% since the start of 2020 and are more than three times their 2000 level, before inflation. The S&P CoreLogic Case-Shiller home price index for the US and 20 big cities, monthly since 1975.",
+  "title": "US House Price Indexes (Case-Shiller and FHFA)",
+  "description": "US house prices have risen almost 60% since the start of 2020 and are more than three times their 2000 level, before inflation, on both the Case-Shiller and the FHFA indexes. The S&P CoreLogic Case-Shiller home price index for the US and 20 big cities, monthly since 1975, and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions and every state.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -14,13 +14,21 @@
       "name": "Standard and Poors CoreLogic Case-Shiller",
       "path": "https://fred.stlouisfed.org/release/tables?rid=199&eid=243551",
       "title": "Standard and Poors CoreLogic Case-Shiller"
+    },
+    {
+      "name": "FHFA House Price Index",
+      "path": "https://www.fhfa.gov/data/hpi/datasets",
+      "title": "Federal Housing Finance Agency, House Price Index (master file)"
     }
   ],
   "keywords": [
     "Indicator",
     "House Prices",
     "US",
-    "Case-Shiller"
+    "Case-Shiller",
+    "FHFA House Price Index",
+    "house prices by state",
+    "home prices US"
   ],
   "resources": [
     {
@@ -335,6 +343,109 @@
             "type": "number",
             "description": "S&P/Case-Shiller U.S. National Home Price Index, seasonally adjusted."
           }
+        ]
+      }
+    },
+    {
+      "name": "fhfa-monthly",
+      "path": "data/fhfa-monthly.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "FHFA purchase-only House Price Index for the US and its nine census divisions, monthly since January 1991 (January 1991 = 100).",
+      "periodicity": "month",
+      "sources": [
+        {
+          "title": "FHFA House Price Index master file",
+          "path": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "US-PD",
+          "title": "FHFA data: a work of the US federal government, public domain in the United States.",
+          "path": "https://www.fhfa.gov/data/hpi"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "United States or census division (e.g. New England, Pacific)."
+          },
+          {
+            "name": "region_code",
+            "type": "string",
+            "description": "FHFA code: USA, or DV_ plus the division's initials."
+          },
+          {
+            "name": "index_nsa",
+            "type": "number",
+            "description": "Index, not seasonally adjusted (January 1991 = 100)."
+          },
+          {
+            "name": "index_sa",
+            "type": "number",
+            "description": "Index, seasonally adjusted (January 1991 = 100)."
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "region_code"
+        ]
+      }
+    },
+    {
+      "name": "fhfa-states",
+      "path": "data/fhfa-states.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "FHFA all-transactions House Price Index for the 50 states and DC, quarterly since 1975 (first quarter of 1980 = 100), not seasonally adjusted.",
+      "periodicity": "quarter",
+      "sources": [
+        {
+          "title": "FHFA House Price Index master file",
+          "path": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "US-PD",
+          "title": "FHFA data: a work of the US federal government, public domain in the United States.",
+          "path": "https://www.fhfa.gov/data/hpi"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the quarter."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State name."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Postal abbreviation."
+          },
+          {
+            "name": "index_nsa",
+            "type": "number",
+            "description": "All-transactions index, not seasonally adjusted (first quarter of 1980 = 100)."
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "state_code"
         ]
       }
     }

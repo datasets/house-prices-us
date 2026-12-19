@@ -1,10 +1,18 @@
 <a className="gh-badge" href="https://datahub.io/core/house-prices-us"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Case-Shiller Index of US residential house prices. Data comes from S&P
-Case-Shiller data and includes both the national index and the indices for 20
-metropolitan regions. The indices are created using a repeat-sales methodology.
+US house price indexes from two sources: the S&P CoreLogic Case-Shiller index for the US and 20 metropolitan areas, monthly since 1975, and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions (monthly since 1991) and every state (quarterly since 1975). Both use a repeat-sales method, comparing the prices of the same homes each time they sell.
+
+## What stands out
+
+- **Prices are up about 60% since 2020 on both measures.** Case-Shiller rose 58% between January 2020 and September 2026, FHFA 60%; both put prices more than three times their 2000 level, before inflation.
+- **The two disagree on the crash.** Case-Shiller fell 27% from its 2006 peak to 2012; FHFA, which covers only homes bought with mortgages backed by Fannie Mae and Freddie Mac, fell 21%, because it leaves out much of the subprime lending that collapsed.
+- **The Northeast has risen fastest since 2020.** On FHFA's state index, prices rose 88% in Maine and about 80% in Connecticut, New Jersey and Rhode Island between early 2020 and mid-2026, against 13% in Washington, DC, and 31% in Louisiana.
 
 ## Data
+
+The FHFA files are `data/fhfa-monthly.csv` (purchase-only index for the US and census divisions, monthly, seasonally adjusted and not, January 1991 = 100) and `data/fhfa-states.csv` (all-transactions index for the 50 states and DC, quarterly, not seasonally adjusted, first quarter of 1980 = 100). The all-transactions index also uses refinancing appraisals, so it moves more smoothly than the purchase-only index. FHFA indexes cover single-family homes with mortgages backed by Fannie Mae or Freddie Mac, so they leave out the most expensive homes (above the loan limits) and most cash and subprime purchases.
+
+The Case-Shiller files are described below.
 
 As per the [home page for Indices on S&P website][sp-home] (now hosted at spglobal.com):
 
@@ -43,7 +51,7 @@ valid [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) and run:
 
 This runs `scripts/data_fetch_and_process.py` (fetches per-series data from the
 FRED API into `archive/`) followed by `scripts/convert_to_final_data.py`
-(combines the archive files into the final CSVs in `data/`).
+(combines the archive files into the final CSVs in `data/`). `scripts/fhfa.py` then downloads FHFA's master file (no key needed) and builds the two FHFA CSVs. A GitHub Action runs `make` every month and commits any change after a data check.
 
 ## Data quirks
 
@@ -54,6 +62,10 @@ FRED API into `archive/`) followed by `scripts/convert_to_final_data.py`
 - All dates are set to the first day of the month (`YYYY-MM-01`).
 
 This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.
+
+## Source and licence
+
+Case-Shiller: S&P CoreLogic Case-Shiller Home Price Indices via [FRED](https://fred.stlouisfed.org/release/tables?rid=199&eid=243551). FHFA: Federal Housing Finance Agency, [House Price Index](https://www.fhfa.gov/data/hpi/datasets) master file, retrieved 19 December 2026; FHFA data are a work of the US federal government, in the public domain in the United States.
 
 ## License
 
