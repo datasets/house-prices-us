@@ -5,12 +5,12 @@ US house price indexes from two sources: the S&P CoreLogic Case-Shiller index fo
 ## What stands out
 
 - **Prices are up about 60% since 2020 on both measures.** Case-Shiller rose 58% between January 2020 and September 2026, FHFA 60%; both put prices more than three times their 2000 level, before inflation.
-- **The two disagree on the crash.** Case-Shiller fell 27% from its 2006 peak to 2012; FHFA, which covers only homes bought with mortgages backed by Fannie Mae and Freddie Mac, fell 21%, because it leaves out much of the subprime lending that collapsed.
-- **The Northeast has risen fastest since 2020.** On FHFA's state index, prices rose 88% in Maine and about 80% in Connecticut, New Jersey and Rhode Island between early 2020 and mid-2026, against 13% in Washington, DC, and 31% in Louisiana.
+- **The two disagree on the crash.** Case-Shiller fell 27% from its 2006 peak to its 2012 low; FHFA fell 21% from its 2007 peak to its 2011 low. FHFA covers only homes bought with mortgages backed by Fannie Mae and Freddie Mac, so it leaves out most of the subprime lending that collapsed; it also weights every home equally and covers every state, while Case-Shiller gives pricier homes more weight.
+- **The Northeast has risen fastest since 2020.** On FHFA's state index, prices rose 88% in Maine and about 80% in Connecticut, New Jersey, Rhode Island and New Hampshire between the first quarter of 2020 and the third quarter of 2026, against 13% in Washington, DC, and 31% in Louisiana.
 
 ## Data
 
-The FHFA files are `data/fhfa-monthly.csv` (purchase-only index for the US and census divisions, monthly, seasonally adjusted and not, January 1991 = 100) and `data/fhfa-states.csv` (all-transactions index for the 50 states and DC, quarterly, not seasonally adjusted, first quarter of 1980 = 100). The all-transactions index also uses refinancing appraisals, so it moves more smoothly than the purchase-only index. FHFA indexes cover single-family homes with mortgages backed by Fannie Mae or Freddie Mac, so they leave out the most expensive homes (above the loan limits) and most cash and subprime purchases.
+The FHFA files are `data/fhfa-monthly.csv` (purchase-only index for the US and census divisions, monthly, seasonally adjusted and not, January 1991 = 100) and `data/fhfa-states.csv` (all-transactions index for the 50 states and DC, quarterly, not seasonally adjusted, first quarter of 1980 = 100). The all-transactions index also uses refinancing appraisals, so it moves more smoothly than the purchase-only index. FHFA indexes cover single-family homes with conventional mortgages bought or guaranteed by Fannie Mae or Freddie Mac, so they leave out cash purchases, homes above the loan limits, FHA and most subprime loans, and condos and co-ops. FHFA asks users to credit "Source: FHFA HPI®".
 
 The Case-Shiller files are described below.
 

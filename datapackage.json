@@ -381,7 +381,7 @@
           {
             "name": "region_code",
             "type": "string",
-            "description": "FHFA code: USA, or DV_ plus the division's initials."
+            "description": "FHFA code: USA, or DV_ plus an abbreviation of the division (e.g. DV_ENC, DV_PAC)."
           },
           {
             "name": "index_nsa",
