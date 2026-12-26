@@ -5,7 +5,7 @@ US house price indexes from two sources: the S&P CoreLogic Case-Shiller index fo
 ## What stands out
 
 - **Prices are up by more than half since 2020 on both measures.** Seasonally adjusted, Case-Shiller rose 56% between January 2020 and September 2026, FHFA 60%; both put prices more than three times their 2000 level, before inflation.
-- **The two disagree on the crash.** Case-Shiller fell 27% from its 2006 peak to its 2012 low; FHFA fell 21% from its 2007 peak to its 2011 low. FHFA covers only homes bought with mortgages backed by Fannie Mae and Freddie Mac, so it leaves out most of the subprime lending that collapsed; it also weights every home equally and covers every state, while Case-Shiller gives pricier homes more weight.
+- **The two disagree on the crash.** Seasonally adjusted, Case-Shiller fell 26% from its 2007 peak to its 2012 low; FHFA fell 21% from its 2007 peak to its 2011 low. FHFA covers only homes bought with mortgages backed by Fannie Mae and Freddie Mac, so it leaves out most of the subprime lending that collapsed; it also weights every home equally and covers every state, while Case-Shiller gives pricier homes more weight.
 - **The Northeast has risen fastest since 2020.** On FHFA's state index, prices rose 88% in Maine and about 80% in Connecticut, New Jersey, Rhode Island and New Hampshire between the first quarter of 2020 and the third quarter of 2026, against 13% in Washington, DC, and 31% in Louisiana.
 
 ## Data
@@ -55,10 +55,7 @@ FRED API into `archive/`) followed by `scripts/convert_to_final_data.py`
 
 ## Data quirks
 
-- **MA-Boston (NSA)**: values are `0` for months in the early part of the series
-  where FRED reports no observation rather than a null.
-- **CA-San Diego (SA)**: blank values appear in the earliest months before the
-  series begins.
+- **Some city series start after 1987** and are blank before then, in both city files: Phoenix and Minneapolis (from January 1989), Seattle (1990), Atlanta and Detroit (1991), Dallas and the 20-city composite (2000).
 - All dates are set to the first day of the month (`YYYY-MM-01`).
 
 This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.

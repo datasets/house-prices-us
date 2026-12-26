@@ -66,7 +66,7 @@
           {
             "name": "CA-San Diego",
             "type": "number",
-            "description": "Case-Shiller home price index for San Diego, California (seasonally adjusted). Blank for months before the series begins."
+            "description": "Case-Shiller home price index for San Diego, California (seasonally adjusted)."
           },
           {
             "name": "CA-San Francisco",
@@ -176,7 +176,7 @@
       "path": "data/cities-month-NSA.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "description": "Case-Shiller US home price index levels at national and city level. Monthly. Not seasonally adjusted. Note: MA-Boston values are 0 for months before the series began (early data gaps from FRED); CA-San Diego has blank values in early months.",
+      "description": "Case-Shiller US home price index levels at national and city level. Monthly. Not seasonally adjusted. Phoenix, Minneapolis, Seattle, Atlanta, Detroit, Dallas and the 20-city composite start after 1987 and are blank before then.",
       "periodicity": "month",
       "sources": [
         {
@@ -206,7 +206,7 @@
           {
             "name": "CA-San Diego",
             "type": "number",
-            "description": "Case-Shiller home price index for San Diego, California (not seasonally adjusted). Blank for months before the series begins."
+            "description": "Case-Shiller home price index for San Diego, California (not seasonally adjusted)."
           },
           {
             "name": "CA-San Francisco",
