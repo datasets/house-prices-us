@@ -1,7 +1,7 @@
 {
   "name": "house-prices-us",
   "title": "US House Price Indexes (Case-Shiller and FHFA)",
-  "description": "US house prices have risen almost 60% since the start of 2020 and are more than three times their 2000 level, before inflation, on both the Case-Shiller and the FHFA indexes. The S&P CoreLogic Case-Shiller home price index for the US and 20 big cities, monthly since 1975, and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions and every state.",
+  "description": "US house prices have risen by more than half since the start of 2020 and are more than three times their 2000 level, before inflation, on both the Case-Shiller and the FHFA indexes. The S&P CoreLogic Case-Shiller home price index for the US and 20 big cities, monthly since 1975, and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions and every state.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -453,7 +453,7 @@
   "views": [
     {
       "name": "graph",
-      "title": "US house prices have risen almost 60% since the start of 2020",
+      "title": "US house prices have risen by more than half since the start of 2020",
       "description": "S&P CoreLogic Case-Shiller US national home price index, seasonally adjusted, January 2000 = 100. Not adjusted for inflation.",
       "resources": [
         "national"
@@ -510,7 +510,7 @@
               {
                 "x": "2020-01-01",
                 "y": 40,
-                "label": "Jan 2020: 212"
+                "label": "Jan 2020: 215"
               }
             ],
             "x": "x",
@@ -524,9 +524,9 @@
             "type": "text",
             "staticData": [
               {
-                "x": "2006-07-01",
-                "y": 184.608,
-                "label": "2006 peak"
+                "x": "2007-02-01",
+                "y": 184.597,
+                "label": "2007 peak"
               }
             ],
             "x": "x",

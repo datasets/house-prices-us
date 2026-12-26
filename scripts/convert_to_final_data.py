@@ -57,7 +57,8 @@ def cities_month_csv(season):
         with open(archive + file, 'r') as f:
             reader = csv.reader(f)
             next(reader)
-            series_data[file] = {row[0]: row[1] for row in reader}
+            # FRED's older vintages hold 0 for months before a series begins (Atlanta before 1991)
+            series_data[file] = {row[0]: row[1] for row in reader if row[1] and float(row[1]) != 0}
 
     # Use the national archive file to define the authoritative date sequence
     national_file = next(f for f in sorted_files if 'national' in f.lower())
@@ -83,30 +84,22 @@ def national_month_csv():
     """
     file_name = ''.join([data, 'national-month.csv'])
     print(f"Creating the csv file: {file_name}")
-    date = []
-    sa = []
-    nsa = []
-    dir_list = os.listdir(archive)
-    header = ['Date','National-US','National-US-SA']
-    for elem in dir_list:
-        if '-SA' in elem and 'national' in elem.lower():
-            with open(archive + elem, 'r') as file:
-                reader = csv.reader(file)
-                next(reader)
-                for row in reader:
-                    date.append(row[0])
-                    sa.append(row[1])
-        elif '-NSA' in elem and 'national' in elem.lower():
-            with open(archive + elem, 'r') as file:
-                reader = csv.reader(file)
-                next(reader)
-                for row in reader:
-                    nsa.append(row[1])
+
+    def national(season):
+        name = next(f for f in os.listdir(archive) if 'national' in f.lower() and f.endswith(season + '.csv'))
+        with open(archive + name, 'r') as file:
+            reader = csv.reader(file)
+            next(reader)
+            return {row[0]: row[1] for row in reader}
+
+    # Join on the date, and keep each series under its own heading.
+    nsa = national('-NSA')
+    sa = national('-SA')
     with open(file_name, 'w', newline='') as file:
         writer = csv.writer(file)
-        writer.writerow(header)
-        for (i, j, k) in zip(date, sa, nsa):
-            writer.writerow([i, j, k])
+        writer.writerow(['Date', 'National-US', 'National-US-SA'])
+        for d in sorted(set(nsa) | set(sa)):
+            writer.writerow([d, nsa.get(d, ''), sa.get(d, '')])
     print(f"File created: {file_name}")
 
 def process():
