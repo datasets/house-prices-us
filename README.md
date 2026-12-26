@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/house-prices-us"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-US house price indexes from two sources: the S&P CoreLogic Case-Shiller index for the US and 20 metropolitan areas, monthly since 1975, and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions (monthly since 1991) and every state (quarterly since 1975). Both use a repeat-sales method, comparing the prices of the same homes each time they sell.
+US house price indexes from two sources: the S&P Cotality Case-Shiller index (formerly S&P CoreLogic Case-Shiller) for the US and 20 metropolitan areas, monthly since 1975, and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions (monthly since 1991) and every state (quarterly since 1975). Both use a repeat-sales method, comparing the prices of the same homes each time they sell.
 
 ## What stands out
 
@@ -62,7 +62,7 @@ This product uses the FRED® API but is not endorsed or certified by the Federal
 
 ## Source and licence
 
-Case-Shiller: S&P CoreLogic Case-Shiller Home Price Indices via [FRED](https://fred.stlouisfed.org/release/tables?rid=199&eid=243551). FHFA: Federal Housing Finance Agency, [House Price Index](https://www.fhfa.gov/data/hpi/datasets) master file, retrieved 19 December 2026; FHFA data are a work of the US federal government, in the public domain in the United States.
+Case-Shiller: S&P Cotality Case-Shiller Home Price Indices via [FRED](https://fred.stlouisfed.org/release/tables?rid=199&eid=243551). FHFA: Federal Housing Finance Agency, [House Price Index](https://www.fhfa.gov/data/hpi/datasets) master file, retrieved 19 December 2026; FHFA data are a work of the US federal government, in the public domain in the United States.
 
 ## License
 
