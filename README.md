@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/house-prices-us"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Miami homes cost four and a half times what they did in 2000, Cleveland homes only twice as much. US house price indexes from two sources: the S&P Cotality Case-Shiller index (formerly S&P CoreLogic Case-Shiller) for the US (monthly since 1975) and 20 metropolitan areas (monthly since 1987, some later), and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions (monthly since 1991) and every state (quarterly since 1975). Both use a repeat-sales method, comparing the prices of the same homes each time they sell.
+By 2026, Miami homes cost four and a half times what they did in 2000, Cleveland homes only twice as much. US house price indexes from two sources: the S&P Cotality Case-Shiller index (formerly S&P CoreLogic Case-Shiller) for the US (monthly since 1975) and 20 metropolitan areas (monthly since 1987, some later), and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions (monthly since 1991) and every state (quarterly since 1975). Both use a repeat-sales method, comparing the prices of the same homes each time they sell.
 
 ## What stands out
 
