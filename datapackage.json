@@ -1,7 +1,7 @@
 {
   "name": "house-prices-us",
   "title": "US House Price Indexes (Case-Shiller and FHFA)",
-  "description": "US house prices have risen by more than half since the start of 2020 and are more than three times their 2000 level, before inflation, on both the Case-Shiller and the FHFA indexes. The S&P Cotality Case-Shiller home price index for the US (monthly since 1975) and 20 big cities (monthly since 1987, some later), and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions and every state.",
+  "description": "Miami homes cost four and a half times what they did in 2000, Cleveland homes only twice as much. Across the US, prices have more than tripled since 2000, before inflation. The S&P Cotality Case-Shiller home price index for the US (monthly since 1975) and 20 big cities (monthly since 1987, some later), and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions and every state.",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
