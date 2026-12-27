@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/house-prices-us"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-US house price indexes from two sources: the S&P Cotality Case-Shiller index (formerly S&P CoreLogic Case-Shiller) for the US and 20 metropolitan areas, monthly since 1975, and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions (monthly since 1991) and every state (quarterly since 1975). Both use a repeat-sales method, comparing the prices of the same homes each time they sell.
+US house price indexes from two sources: the S&P Cotality Case-Shiller index (formerly S&P CoreLogic Case-Shiller) for the US (monthly since 1975) and 20 metropolitan areas (monthly since 1987, some later), and the Federal Housing Finance Agency (FHFA) House Price Index for the US, its nine census divisions (monthly since 1991) and every state (quarterly since 1975). Both use a repeat-sales method, comparing the prices of the same homes each time they sell.
 
 ## What stands out
 
@@ -24,7 +24,7 @@ As per the [home page for Indices on S&P website][sp-home] (now hosted at spglob
 
 Documentation of the methodology can be found on the [S&P DJI methodology page][sp-methodology].
 
-Key points are (excerpted from methodology):
+Key points are (excerpted from an older edition of the methodology, when the national index was quarterly; it is monthly in these files):
 
 * The indices use the "repeat sales method" of index calculation which uses
   data on properties that have sold at least twice, in order to capture the
